@@ -19,7 +19,7 @@
 }:
 
 let
-  version = "4.2.1";
+  version = "4.5.0";
 
   nordVPNBase = stdenv.mkDerivation {
     pname = "nordvpn-core";
@@ -27,7 +27,7 @@ let
 
     src = fetchurl {
       url = "https://repo.nordvpn.com/deb/nordvpn/debian/pool/main/n/nordvpn/nordvpn_${version}_amd64.deb";
-      hash = "sha256-DMyNPc08txvkAB3QKK4ViHomsr3Z3l6JerUQ0zuRlro=";
+      hash = "sha256-bekJOzhLGwFsYRuPagANwUduyCufaU4XoJPwWoBniR8=";
     };
 
     buildInputs = [
@@ -68,16 +68,15 @@ let
     runScript = "nordvpnd";
 
     # hardcoded path to /sbin/ip
-    targetPkgs =
-      pkgs: with pkgs; [
-        nordVPNBase
-        sysctl
-        iptables
-        iproute2
-        procps
-        cacert
-        wireguard-tools
-      ];
+    targetPkgs = pkgs: [
+      nordVPNBase
+      sysctl
+      iptables
+      iproute2
+      procps
+      cacert
+      wireguard-tools
+    ];
   };
 in
 stdenv.mkDerivation {
